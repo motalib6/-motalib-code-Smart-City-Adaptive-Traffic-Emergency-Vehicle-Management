@@ -35,6 +35,24 @@ def get_current_user(
     return user
 
 
+def get_current_user_or_token(
+    token: str | None = None,
+    creds: HTTPAuthorizationCredentials | None = Depends(bearer),
+    session: Session = Depends(get_session),
+) -> User:
+    raw_token = creds.credentials if creds else token
+    if not raw_token:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated")
+    try:
+        payload = decode_token(raw_token)
+    except Exception:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
+    user = session.exec(select(User).where(User.email == payload.get("sub"))).first()
+    if user is None or not user.is_active:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found")
+    return user
+
+
 def require_role(*roles: str):
     def _check(user: User = Depends(get_current_user)) -> User:
         if user.role not in roles:

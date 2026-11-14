@@ -50,9 +50,9 @@ def green_for_approach(approach: str) -> str:
 
 
 def eta_seconds(distance_m: float, speed_kmh: float) -> float:
-    if speed_kmh <= 0:
-        raise ValueError("speed must be positive")
-    return round(distance_m / (speed_kmh * 1000 / 3600), 1)
+    if speed_kmh is None or speed_kmh <= 0:
+        return 0.0
+    return round(distance_m / (speed_kmh * 1000.0 / 3600.0), 1)
 
 
 def next_junction(route: list[str], current: str) -> str | None:

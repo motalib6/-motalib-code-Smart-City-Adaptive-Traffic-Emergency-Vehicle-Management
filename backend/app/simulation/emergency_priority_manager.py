@@ -197,10 +197,33 @@ class EmergencyPriorityManager:
 
     def step_controller(self, traci_module: Any) -> list[dict[str, Any]]:
         """Advance emergency priority state machine for all active ambulances."""
-        if traci_module is None or not self.active_ambulances:
+        if traci_module is None:
             return []
 
         active_veh_ids = set(traci_module.vehicle.getIDList())
+
+        # Automatic detection of AMB-DEMO-01 from route XML if AUTO_EMERGENCY_DEMO is active
+        if "AMB-DEMO-01" in active_veh_ids and "AMB-DEMO-01" not in self.active_ambulances:
+            # Auto-register AMB-DEMO-01
+            route_j = ["J1", "J2", "J4"]
+            sumo_edges = ["left0A0", "A0A1", "A1B1", "B1right1"]
+            auto_amb = ActiveAmbulance(
+                emergency_id=999,
+                ambulance_id="AMB-DEMO-01",
+                route_junctions=route_j,
+                sumo_route_id="route_ambulance_j1_j2_j4",
+                sumo_edges=sumo_edges,
+                speed_kmh=50.0,
+            )
+            self.active_ambulances["AMB-DEMO-01"] = auto_amb
+            self._log_event(
+                "AUTO_EMERGENCY_DETECTED",
+                "AMB-DEMO-01 automatically detected entering network on corridor J1 -> J2 -> J4",
+                "J1",
+            )
+
+        if not self.active_ambulances:
+            return []
         completed_ids = []
         updates = []
 
@@ -224,6 +247,23 @@ class EmergencyPriorityManager:
                 curr_edge = traci_module.vehicle.getRoadID(amb_id)
                 curr_lane = traci_module.vehicle.getLaneID(amb_id)
             except Exception:
+                continue
+
+            # If already CLEARED, vehicle has finished all junctions
+            if amb.state == "CLEARED" or amb.current_index >= len(amb.route_junctions):
+                updates.append({
+                    "id": amb.emergency_id,
+                    "ambulance_id": amb_id,
+                    "status": "CLEARED",
+                    "current_junction": amb.route_junctions[-1],
+                    "next_junction": None,
+                    "x": round(pos[0], 1),
+                    "y": round(pos[1], 1),
+                    "speed_kmh": amb.speed_kmh,
+                    "distance_to_target_m": 0.0,
+                    "eta_s": 0.0,
+                    "progress": 1.0,
+                })
                 continue
 
             target_j = amb.route_junctions[amb.current_index]

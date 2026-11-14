@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+    <input>
+        <net-file value="../network/smartflow.net.xml"/>
+        <route-files value="../realistic/smartflow_realistic.rou.xml"/>
+        <additional-files value="../realistic/smartflow_urban_environment.add.xml"/>
+    </input>
+
+    <time>
+        <begin value="0"/>
+        <end value="600"/>
+        <step-length value="1.0"/>
+    </time>
+
+    <processing>
+        <collision.action value="none"/>
+        <time-to-teleport value="300"/>
+        <lateral-resolution value="0.8"/>
+    </processing>
+
+    <report>
+        <verbose value="false"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <gui_only>
+        <gui-settings-file value="../realistic/gui-settings-realistic.cfg.xml"/>
+        <start value="true"/>
+        <quit-on-end value="false"/>
+    </gui_only>
+</configuration>

@@ -34,7 +34,9 @@ class UserOut(BaseModel):
 
 class SimulationStartRequest(BaseModel):
     scenario: str = "normal"
-    engine: str = "simulated"  # simulated | sumo
+    engine: str = "sumo"  # simulated | sumo
+    gui: Optional[bool] = None
+    config: Optional[str] = None
 
 
 class ScenarioRequest(BaseModel):

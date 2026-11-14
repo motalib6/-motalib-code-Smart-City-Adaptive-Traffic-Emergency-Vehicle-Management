@@ -19,8 +19,10 @@ if tools_path not in sys.path:
 import traci  # noqa: E402
 
 def run_headless_traci_test(steps=120):
-    config_file = os.path.abspath("simulation/sumo/config/smartflow.sumocfg")
-    mapping_file = os.path.abspath("simulation/sumo/network/junction_mapping.json")
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    sumo_root = os.path.abspath(os.path.join(script_dir, ".."))
+    config_file = os.path.join(sumo_root, "config", "smartflow.sumocfg")
+    mapping_file = os.path.join(sumo_root, "network", "junction_mapping.json")
 
     with open(mapping_file, "r") as f:
         mapping = json.load(f)

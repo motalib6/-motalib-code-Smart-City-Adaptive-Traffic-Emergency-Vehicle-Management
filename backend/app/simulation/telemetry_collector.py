@@ -45,16 +45,33 @@ class TelemetryCollector:
         veh_ids = traci_module.vehicle.getIDList()
         vehicles = []
         total_waiting_time = 0.0
+        vehicle_classes: dict[str, int] = {"car": 0, "bus": 0, "truck": 0, "motorcycle": 0, "ambulance": 0}
 
         for vid in veh_ids:
             try:
                 pos = traci_module.vehicle.getPosition(vid)
                 spd = traci_module.vehicle.getSpeed(vid)
                 wait_s = traci_module.vehicle.getWaitingTime(vid)
+                vtype = traci_module.vehicle.getTypeID(vid)
                 total_waiting_time += wait_s
+                
+                # Classify type
+                vclass = "car"
+                vtype_lower = vtype.lower()
+                if "ambulance" in vtype_lower or vid.startswith("AMB"):
+                    vclass = "ambulance"
+                elif "bus" in vtype_lower:
+                    vclass = "bus"
+                elif "truck" in vtype_lower:
+                    vclass = "truck"
+                elif "moto" in vtype_lower or "bike" in vtype_lower:
+                    vclass = "motorcycle"
+                vehicle_classes[vclass] = vehicle_classes.get(vclass, 0) + 1
+
                 vehicles.append({
                     "id": vid,
-                    "type": traci_module.vehicle.getTypeID(vid),
+                    "type": vclass,
+                    "raw_type": vtype,
                     "x": round(pos[0], 1),
                     "y": round(pos[1], 1),
                     "speed_kmh": round(spd * 3.6, 1),
@@ -158,6 +175,10 @@ class TelemetryCollector:
                 "tls_state": tl_info["state"],
             }
 
+        departed_number = traci_module.simulation.getDepartedNumber()
+        loaded_number = traci_module.simulation.getLoadedNumber()
+        arrived_number = traci_module.simulation.getArrivedNumber()
+
         return {
             "source": "sumo",
             "running": True,
@@ -165,6 +186,10 @@ class TelemetryCollector:
             "tick": tick,
             "sim_time_s": sim_time,
             "total_vehicles": len(vehicles),
+            "vehicle_classes": vehicle_classes,
+            "loaded_vehicles": loaded_number,
+            "departed_vehicles": departed_number,
+            "arrived_vehicles": arrived_number,
             "waiting_to_depart": waiting_to_depart,
             "avg_wait_s": avg_wait_s,
             "junctions": junctions,

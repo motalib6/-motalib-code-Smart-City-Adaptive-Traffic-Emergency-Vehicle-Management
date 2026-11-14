@@ -51,12 +51,12 @@ class SimulationManager:
         self._lock = asyncio.Lock()
         self._latest_telemetry: dict[str, Any] = {}
 
-    def _create_engine(self, engine_type: str, gui: bool = False) -> SimulationEngine:
+    def _create_engine(self, engine_type: str, gui: bool = False, config: str | None = None) -> SimulationEngine:
         if engine_type == "sumo":
             ok, why = sumo_available()
             if not ok:
                 raise RuntimeError(f"SUMO not available: {why}")
-            return SumoEngine(gui=gui)
+            return SumoEngine(sumocfg=config, gui=gui)
         return SimulatedEngine()
 
     async def start_worker(self) -> None:
@@ -122,12 +122,18 @@ class SimulationManager:
             scenario = payload.get("scenario", self._scenario)
             target_engine = payload.get("engine", self.engine_type)
             gui = payload.get("gui", self.gui)
+            config = payload.get("config")
 
-            # Switch engine if requested
-            if target_engine != self.engine_type or (target_engine == "sumo" and gui != self.gui):
+            # Switch engine if requested or if config/gui changed
+            current_cfg = getattr(self.engine, "sumocfg", None)
+            needs_recreate = (
+                target_engine != self.engine_type
+                or (target_engine == "sumo" and (gui != self.gui or (config and str(config) not in str(current_cfg))))
+            )
+            if needs_recreate:
                 if hasattr(self.engine, "close"):
                     self.engine.close()
-                self.engine = self._create_engine(target_engine, gui=gui)
+                self.engine = self._create_engine(target_engine, gui=gui, config=config)
                 self.engine_type = target_engine
                 self.gui = gui
 
@@ -196,8 +202,8 @@ class SimulationManager:
         await self.command_queue.put(cmd)
         return await cmd.response_future
 
-    async def start(self, scenario: str = "normal", engine: str = "sumo", gui: bool = False) -> dict[str, Any]:
-        return await self.dispatch_command("start", {"scenario": scenario, "engine": engine, "gui": gui})
+    async def start(self, scenario: str = "normal", engine: str = "sumo", gui: bool = False, config: str | None = None) -> dict[str, Any]:
+        return await self.dispatch_command("start", {"scenario": scenario, "engine": engine, "gui": gui, "config": config})
 
     async def pause(self) -> dict[str, Any]:
         return await self.dispatch_command("pause")

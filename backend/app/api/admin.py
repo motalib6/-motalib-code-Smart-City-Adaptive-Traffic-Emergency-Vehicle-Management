@@ -29,6 +29,19 @@ def put_settings(body: AdminSettingsRequest, user: User = Depends(require_role("
     return dict(STATE.settings)
 
 
+@router.post("/input-source")
+def set_input_source(
+    body: dict,
+    user: User = Depends(require_role("ADMIN", "OPERATOR")),
+):
+    """Switch traffic input source between SUMO_SIMULATION and YOLO_CAMERA."""
+    source = body.get("source", "simulated")
+    normalized = "yolo" if "yolo" in source.lower() else "sumo" if "sumo" in source.lower() else "simulated"
+    STATE.settings["input_source"] = normalized
+    STATE.save_settings()
+    return {"status": "updated", "input_source": normalized}
+
+
 @router.get("/users")
 def list_users(session: Session = Depends(get_session), user: User = Depends(require_role("ADMIN"))):
     rows = session.exec(select(User)).all()

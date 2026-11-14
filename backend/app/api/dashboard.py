@@ -21,14 +21,27 @@ def dashboard_summary(
     junctions = snap.get("junctions", {})
     total_wait = sum(j.get("avg_wait_s", 0) for j in junctions.values()) if junctions else 0
     n_j = len(junctions) or 1
+    
+    # Calculate measured throughput from engine or readings
+    throughput = snap.get("arrived_vehicles", 0)
+    if throughput == 0 and snap.get("departed_vehicles", 0) > 0:
+        throughput = snap.get("departed_vehicles", 0)
+
+    mgr = getattr(STATE, "simulation_manager", None)
+    is_running = getattr(mgr, "_running", STATE.running) if mgr else STATE.running
+    is_paused = getattr(mgr, "_paused", not is_running) if mgr else not is_running
+
     return {
-        "source": snap.get("source", "simulated"),
-        "simulation_running": snap.get("running", False),
+        "source": snap.get("source", STATE.engine_source or "simulated"),
+        "simulation_running": is_running and not is_paused,
+        "is_paused": is_paused,
         "scenario": snap.get("scenario", STATE.settings.get("scenario")),
-        "tick": snap.get("tick", 0),
+        "tick": snap.get("tick", STATE.tick),
         "total_vehicles": snap.get("total_vehicles", 0),
+        "vehicle_classes": snap.get("vehicle_classes", {}),
         "active_junctions": len(junctions),
         "avg_wait_s": round(total_wait / n_j, 2),
+        "throughput": throughput,
         "active_emergencies": 1 if STATE.emergency_active else 0,
         "emergency": STATE.emergency_active,
         "phases": dict(STATE.phases),

@@ -132,11 +132,11 @@ export const api = {
           toJunction: em.destination_junction ?? em.toJunction ?? 'J4',
           route: routeArr,
           status: (em.status?.toLowerCase() as any) ?? 'requested',
-          etaSec: Math.round(em.eta_s ?? em.etaSec ?? 30),
-          progressPct: Math.round((em.progress ?? 0) * 100),
+          etaSec: Math.max(0, Math.round(Number(em.eta_s ?? em.etaSec) || 0)),
+          progressPct: Math.max(0, Math.min(100, Math.round((Number(em.progress) || 0) * 100))),
           currentJunction: em.current_junction ?? 'J1',
           nextJunction: em.next_junction ?? routeArr[1] ?? 'J2',
-          speedKmh: em.speed_kmh ?? 45,
+          speedKmh: Math.max(0, Math.round(Number(em.speed_kmh) || 0)),
         } as Emergency;
       });
     }
@@ -151,9 +151,15 @@ export const api = {
   completeEmergency: (id: string) => req<Emergency>(`/api/emergencies/${id}/complete`, { method: 'POST' }),
   // Backend SimulationStartRequest requires a body (scenario + engine,
   // both have defaults server-side but FastAPI still requires the object).
-  simStart: (scenario = 'normal') => req<{ status: string }>('/api/simulation/start', { method: 'POST', body: JSON.stringify({ scenario, engine: 'simulated' }) }),
+  simStart: (scenario = 'normal', engine = 'sumo', gui?: boolean, config?: string) =>
+    req<{ status: string; engine_source?: string; gui?: boolean }>('/api/simulation/start', {
+      method: 'POST',
+      body: JSON.stringify({ scenario, engine, ...(gui !== undefined ? { gui } : {}), ...(config ? { config } : {}) }),
+    }),
   simPause: () => req<{ status: string }>('/api/simulation/pause', { method: 'POST' }),
+  simResume: () => req<{ status: string }>('/api/simulation/resume', { method: 'POST' }),
   simReset: () => req<{ status: string }>('/api/simulation/reset', { method: 'POST' }),
+  simStatus: () => req<{ running: boolean; scenario: string; tick: number; engine_source: string; sumo_available: boolean; sumo_detail: string }>('/api/simulation/status'),
   simScenario: (scenario: string) => req<{ status: string }>('/api/simulation/scenario', { method: 'POST', body: JSON.stringify({ scenario }) }),
   trafficCurrent: () => req<{ junctions: Junction[]; mode: string }>('/api/traffic/current'),
   // Backend TrafficInjectRequest: junction_id, approach, vehicle_count, queue_length.
@@ -168,7 +174,16 @@ export const api = {
     return fetch(`${API_BASE}/api/vision/upload`, { method: 'POST', headers: t ? { Authorization: `Bearer ${t}` } : {}, body: fd })
       .then(async (r) => { if (!r.ok) throw new ApiError(r.status, 'Video upload failed'); return (await r.json()) as { filename: string }; });
   },
+  visionStatus: () => req<{ available: boolean; detector_available: boolean; detector_error: string | null; running: boolean; source: string | null; filename: string | null; last_counts: Record<string, any> }>('/api/vision/status'),
+  visionMetrics: () => req<{ running: boolean; source: string | null; filename: string | null; has_annotated_output?: boolean; detections: any[]; counts: Record<string, any>; class_totals: Record<string, number>; lane_density: Record<string, number>; status: string; last_decision?: any; active_input_source?: string }>('/api/vision/metrics'),
+  getVideoUrl: (filename: string, kind: 'original' | 'annotated' = 'original') => {
+    const t = token();
+    const q = new URLSearchParams({ filename, kind });
+    if (t) q.set('token', t);
+    return `${API_BASE}/api/vision/video?${q.toString()}`;
+  },
   adminSettings: () => req<AdminSettings>('/api/admin/settings'),
   saveAdminSettings: (s: AdminSettings) => req<AdminSettings>('/api/admin/settings', { method: 'PUT', body: JSON.stringify(s) }),
+  setInputSource: (source: string) => req<{ status: string; input_source: string }>('/api/admin/input-source', { method: 'POST', body: JSON.stringify({ source }) }),
   users: () => req<User[]>('/api/admin/users'),
 };

@@ -1,0 +1,86 @@
+<?xml version="1.0" ?>
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+  <poly id="landscape_base" type="background" color="45,52,54" fill="true" layer="-5" shape="-200,-200 800,-200 800,800 -200,800"/>
+  <poly id="lawn_sw" type="grass" color="39,174,96" fill="true" layer="-3" shape="10,10 138,10 138,138 10,138"/>
+  <poly id="lawn_nw" type="grass" color="39,174,96" fill="true" layer="-3" shape="10,462 138,462 138,590 10,590"/>
+  <poly id="lawn_se" type="grass" color="39,174,96" fill="true" layer="-3" shape="462,10 590,10 590,138 462,138"/>
+  <poly id="lawn_ne" type="grass" color="39,174,96" fill="true" layer="-3" shape="462,462 590,462 590,590 462,590"/>
+  <poly id="lawn_center_park" type="grass" color="46,204,113" fill="true" layer="-3" shape="168,168 432,168 432,432 168,432"/>
+  <poly id="lawn_west_park" type="grass" color="39,174,96" fill="true" layer="-3" shape="10,168 138,168 138,432 10,432"/>
+  <poly id="lawn_east_park" type="grass" color="39,174,96" fill="true" layer="-3" shape="462,168 590,168 590,432 462,432"/>
+  <poly id="lawn_south_park" type="grass" color="39,174,96" fill="true" layer="-3" shape="168,10 432,10 432,138 168,138"/>
+  <poly id="lawn_north_park" type="grass" color="39,174,96" fill="true" layer="-3" shape="168,462 432,462 432,590 168,590"/>
+  <poly id="lake_heritage" type="water" color="52,152,219" fill="true" layer="-2" shape="260,260 340,260 340,340 260,340"/>
+  <poly id="lake_promenade" type="plaza" color="189,195,199" fill="true" layer="-2" shape="252,252 348,252 348,348 252,348"/>
+  <poly id="bldg_smartflow_hq" type="building" color="52,73,94" fill="true" layer="-1" shape="360,220 420,220 420,380 360,380"/>
+  <poly id="bldg_ai_center" type="building" color="44,62,80" fill="true" layer="-1" shape="180,220 240,220 240,380 180,380"/>
+  <poly id="bldg_hospital_main" type="building" color="236,240,241" fill="true" layer="-1" shape="25,25 90,25 90,80 25,80"/>
+  <poly id="bldg_hospital_er" type="building" color="231,76,60" fill="true" layer="-1" shape="95,25 130,25 130,55 95,55"/>
+  <poly id="bldg_sw_commercial" type="building" color="127,140,141" fill="true" layer="-1" shape="25,90 130,90 130,130 25,130"/>
+  <poly id="bldg_university_admin" type="building" color="142,68,173" fill="true" layer="-1" shape="25,475 80,475 80,535 25,535"/>
+  <poly id="bldg_university_library" type="building" color="155,89,182" fill="true" layer="-1" shape="25,545 130,545 130,580 25,580"/>
+  <poly id="bldg_vani_vihar_tech" type="building" color="41,128,185" fill="true" layer="-1" shape="90,475 130,475 130,535 90,535"/>
+  <poly id="bldg_railway_terminal" type="building" color="211,84,0" fill="true" layer="-1" shape="475,25 575,25 575,70 475,70"/>
+  <poly id="bldg_canteen_bazaar" type="building" color="230,126,34" fill="true" layer="-1" shape="475,80 520,80 520,130 475,130"/>
+  <poly id="bldg_canteen_plaza" type="building" color="127,140,141" fill="true" layer="-1" shape="530,80 575,80 575,130 530,130"/>
+  <poly id="bldg_khandagiri_resort" type="building" color="192,57,43" fill="true" layer="-1" shape="475,475 520,475 520,530 475,530"/>
+  <poly id="bldg_it_tower_alpha" type="building" color="44,62,80" fill="true" layer="-1" shape="530,475 575,475 575,530 530,530"/>
+  <poly id="bldg_it_tower_beta" type="building" color="52,73,94" fill="true" layer="-1" shape="475,540 575,540 575,580 475,580"/>
+  <poly id="bldg_west_apt1" type="building" color="149,165,166" fill="true" layer="-1" shape="25,185 80,185 80,240 25,240"/>
+  <poly id="bldg_west_apt2" type="building" color="127,140,141" fill="true" layer="-1" shape="25,255 80,255 80,310 25,310"/>
+  <poly id="bldg_west_plaza" type="building" color="189,195,199" fill="true" layer="-1" shape="25,325 80,325 80,410 25,410"/>
+  <poly id="bldg_east_finance1" type="building" color="41,128,185" fill="true" layer="-1" shape="515,185 575,185 575,245 515,245"/>
+  <poly id="bldg_east_finance2" type="building" color="52,73,94" fill="true" layer="-1" shape="515,255 575,255 575,320 515,320"/>
+  <poly id="bldg_east_finance3" type="building" color="44,62,80" fill="true" layer="-1" shape="515,335 575,335 575,410 515,410"/>
+  <poly id="bldg_south_metro" type="building" color="22,160,133" fill="true" layer="-1" shape="185,25 245,25 245,80 185,80"/>
+  <poly id="bldg_south_market" type="building" color="243,156,18" fill="true" layer="-1" shape="255,25 345,25 345,80 255,80"/>
+  <poly id="bldg_south_civic" type="building" color="127,140,141" fill="true" layer="-1" shape="355,25 415,25 415,80 355,80"/>
+  <poly id="bldg_north_stadium" type="building" color="192,57,43" fill="true" layer="-1" shape="185,520 280,520 280,575 185,575"/>
+  <poly id="bldg_north_auditorium" type="building" color="142,68,173" fill="true" layer="-1" shape="300,520 415,520 415,575 300,575"/>
+  <poi id="poi_j1_label" type="JUNCTION 1: RASULGARH" color="231,76,60" x="150.0" y="150.0" width="1.2" height="1.2" layer="5"/>
+  <poi id="poi_j2_label" type="JUNCTION 2: VANI VIHAR" color="52,152,219" x="150.0" y="450.0" width="1.2" height="1.2" layer="5"/>
+  <poi id="poi_j3_label" type="JUNCTION 3: MASTER CANTEEN" color="241,196,15" x="450.0" y="150.0" width="1.2" height="1.2" layer="5"/>
+  <poi id="poi_j4_label" type="JUNCTION 4: KHANDAGIRI" color="46,204,113" x="450.0" y="450.0" width="1.2" height="1.2" layer="5"/>
+  <poi id="poi_ambulance_station" type="EMERGENCY AMBULANCE BASE (AMB-DEMO-01)" color="255,0,0" x="110.0" y="40.0" width="1.0" height="1.0" layer="5"/>
+  <poi id="poi_tmc_center" type="SMARTFLOW TMC CONTROL ROOM" color="0,240,255" x="390.0" y="300.0" width="1.0" height="1.0" layer="5"/>
+  <poi id="tree_c_1" type="tree" color="34,139,34" x="175.0" y="175.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_2" type="tree" color="34,139,34" x="175.0" y="425.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_3" type="tree" color="34,139,34" x="200.0" y="175.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_4" type="tree" color="34,139,34" x="200.0" y="425.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_5" type="tree" color="34,139,34" x="225.0" y="175.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_6" type="tree" color="34,139,34" x="225.0" y="425.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_7" type="tree" color="34,139,34" x="250.0" y="175.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_8" type="tree" color="34,139,34" x="250.0" y="425.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_9" type="tree" color="34,139,34" x="275.0" y="175.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_10" type="tree" color="34,139,34" x="275.0" y="425.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_11" type="tree" color="34,139,34" x="300.0" y="175.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_12" type="tree" color="34,139,34" x="300.0" y="425.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_13" type="tree" color="34,139,34" x="325.0" y="175.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_14" type="tree" color="34,139,34" x="325.0" y="425.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_15" type="tree" color="34,139,34" x="350.0" y="175.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_16" type="tree" color="34,139,34" x="350.0" y="425.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_17" type="tree" color="34,139,34" x="375.0" y="175.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_18" type="tree" color="34,139,34" x="375.0" y="425.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_19" type="tree" color="34,139,34" x="400.0" y="175.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_20" type="tree" color="34,139,34" x="400.0" y="425.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_21" type="tree" color="34,139,34" x="425.0" y="175.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_22" type="tree" color="34,139,34" x="425.0" y="425.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_23" type="tree" color="46,139,87" x="175.0" y="200.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_24" type="tree" color="46,139,87" x="425.0" y="200.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_25" type="tree" color="46,139,87" x="175.0" y="225.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_26" type="tree" color="46,139,87" x="425.0" y="225.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_27" type="tree" color="46,139,87" x="175.0" y="250.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_28" type="tree" color="46,139,87" x="425.0" y="250.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_29" type="tree" color="46,139,87" x="175.0" y="275.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_30" type="tree" color="46,139,87" x="425.0" y="275.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_31" type="tree" color="46,139,87" x="175.0" y="300.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_32" type="tree" color="46,139,87" x="425.0" y="300.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_33" type="tree" color="46,139,87" x="175.0" y="325.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_34" type="tree" color="46,139,87" x="425.0" y="325.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_35" type="tree" color="46,139,87" x="175.0" y="350.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_36" type="tree" color="46,139,87" x="425.0" y="350.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_37" type="tree" color="46,139,87" x="175.0" y="375.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_38" type="tree" color="46,139,87" x="425.0" y="375.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_39" type="tree" color="46,139,87" x="175.0" y="400.0" width="2.5" height="2.5" layer="3"/>
+  <poi id="tree_c_40" type="tree" color="46,139,87" x="425.0" y="400.0" width="2.5" height="2.5" layer="3"/>
+</additional>

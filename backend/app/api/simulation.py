@@ -28,18 +28,25 @@ async def start(
     session: Session = Depends(get_session),
     user: User = Depends(require_role("ADMIN", "OPERATOR")),
 ):
+    from app.config import settings
+    # If gui parameter is explicitly passed, use it; otherwise read settings.sumo_gui_enabled
+    use_gui = body.gui if body.gui is not None else settings.sumo_gui_enabled
+    config_override = body.config
+
     if body.engine == "sumo":
         ok, why = sumo_available()
         if not ok:
             raise HTTPException(status_code=503, detail=f"SUMO unavailable: {why}")
     try:
         if hasattr(STATE, "simulation_manager") and STATE.simulation_manager:
-            result = await STATE.simulation_manager.start(scenario=body.scenario, engine=body.engine)
+            result = await STATE.simulation_manager.start(
+                scenario=body.scenario, engine=body.engine, gui=use_gui, config=config_override
+            )
             STATE.engine = STATE.simulation_manager.engine
             STATE.engine_source = STATE.simulation_manager.engine.source
         else:
             if body.engine == "sumo":
-                STATE.engine = SumoEngine()
+                STATE.engine = SumoEngine(sumocfg=config_override, gui=use_gui)
                 STATE.engine_source = "sumo"
             else:
                 from app.simulation.simulated_engine import SimulatedEngine
@@ -51,8 +58,8 @@ async def start(
     STATE.running = True
     STATE.settings["scenario"] = body.scenario
     log_event(session, "SIMULATION_STARTED",
-              f"engine={STATE.engine_source} scenario={body.scenario}", source=STATE.engine_source)
-    return {"status": "started", "engine_source": STATE.engine_source, **result}
+              f"engine={STATE.engine_source} scenario={body.scenario} gui={use_gui}", source=STATE.engine_source)
+    return {"status": "started", "engine_source": STATE.engine_source, "gui": use_gui, **result}
 
 
 @router.post("/pause")
