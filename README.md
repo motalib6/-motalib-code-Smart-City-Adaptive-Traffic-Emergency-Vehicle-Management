@@ -13,28 +13,35 @@ AI-Powered Intelligent Traffic Management, Accident Detection & Emergency Respon
 ![01 Overview](screenshots/01-overview.png)
 
 ### 02 — Live Traffic Monitoring
-![02 Live Monitoring](screenshots/02-live-monitoring.png)
+![02 Live Monitoring](<img width="830" height="667" alt="image" src="https://github.com/user-attachments/assets/096313d0-a8d8-407d-9de0-5d437236afcd" />
+)
 
 ### 03 — AI Camera Network
-![03 Camera Network](screenshots/03-camera-network.png)
+![03 Camera Network](<img width="830" height="663" alt="image" src="https://github.com/user-attachments/assets/f12fb052-8b16-4867-9a4a-52d35728b488" />
+)
 
 ### 04 — Traffic Intelligence & Congestion Prediction
-![04 Congestion Prediction](screenshots/04-congestion-prediction.png)
+![04 Congestion Prediction](<img width="820" height="622" alt="image" src="https://github.com/user-attachments/assets/e83c50c8-50e7-4326-84f1-f849e9345c84" />
+)
 
 ### 05 — AI Accident Detection & Verification
-![05 Accident Detection](screenshots/05-accident-detection.png)
+![05 Accident Detection](<img width="827" height="676" alt="image" src="https://github.com/user-attachments/assets/25ce898a-e7b2-4422-828c-3772c28622fd" />
+)
 
 ### 05b — After Verify & Dispatch (Unit #14 en route, Emergency Desk view)
-![05b Accident Dispatched](screenshots/05b-accident-dispatched.png)
+![05b Accident Dispatched](<img width="835" height="656" alt="image" src="https://github.com/user-attachments/assets/9c34062f-7f36-44a5-a804-9b1d019fdecc" />
+)
 
 ### 06 — Smart Route Planner
-![06 Route Planner](screenshots/06-route-planner.png)
+![06 Route Planner](<img width="817" height="675" alt="image" src="https://github.com/user-attachments/assets/6e593d46-ce3f-4bb2-bbab-d000368cfd8a" />
+)
 
 ### 07 — Emergency Response Desk
-![07 Emergency Desk](screenshots/07-emergency-desk.png)
+![07 Emergency Desk](<img width="823" height="590" alt="image" src="https://github.com/user-attachments/assets/609ba83d-b501-4967-97b1-66112aba3b79" />
+)
 
 ### 08 — Analytics & Reports
-![08 Analytics](screenshots/08-analytics.png)
+![08 Analytics]()
 
 ### 09 — Settings & Administration
 ![09 Settings](screenshots/09-settings.png)
