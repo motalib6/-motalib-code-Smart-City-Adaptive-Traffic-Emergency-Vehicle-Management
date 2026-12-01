@@ -3,6 +3,42 @@
 GEC HACKATHON 2026 — Problem Statement 03. Adaptive traffic signals from
 traffic density + safe emergency-vehicle priority + connected junctions.
 
+## Live Prototype — Screenshots (Code Relay 5.0)
+
+Live demo (free, public): https://muse.ai/s/ai-powered-intelligent-traffic-tq6u9xaaxcxgxexh/ZASQJcq2iIR0Ffk6i_tTq0LMVmn_FN28aD9IaUvTD00
+
+AI-Powered Intelligent Traffic Management, Accident Detection & Emergency Response System — Code Relay 5.0, IIT Bhubaneswar, Web2 Track · AI for Bharat. UI matches Stitch Project 1 "Odisha Road Intelligence System" (dark navy #081321, cyan #12B8D5, teal #13B8A6). Screenshots below are print renders of the Stitch preview (light theme, top of each screen) — all data is DEMO SIMULATION, no live CCTV, no real emergency contact. Human verification comes before any 108/112 dispatch.
+
+### 01 — Intelligent Traffic Overview
+![01 Overview](screenshots/01-overview.png)
+
+### 02 — Live Traffic Monitoring
+![02 Live Monitoring](screenshots/02-live-monitoring.png)
+
+### 03 — AI Camera Network
+![03 Camera Network](screenshots/03-camera-network.png)
+
+### 04 — Traffic Intelligence & Congestion Prediction
+![04 Congestion Prediction](screenshots/04-congestion-prediction.png)
+
+### 05 — AI Accident Detection & Verification
+![05 Accident Detection](screenshots/05-accident-detection.png)
+
+### 05b — After Verify & Dispatch (Unit #14 en route, Emergency Desk view)
+![05b Accident Dispatched](screenshots/05b-accident-dispatched.png)
+
+### 06 — Smart Route Planner
+![06 Route Planner](screenshots/06-route-planner.png)
+
+### 07 — Emergency Response Desk
+![07 Emergency Desk](screenshots/07-emergency-desk.png)
+
+### 08 — Analytics & Reports
+![08 Analytics](screenshots/08-analytics.png)
+
+### 09 — Settings & Administration
+![09 Settings](screenshots/09-settings.png)
+
 ## What it is
 
 - **Frontend** — React 19 + TypeScript + Vite + Tailwind, 9 routes, 8 screens
